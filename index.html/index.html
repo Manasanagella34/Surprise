@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:#fff0f5;
+overflow:hidden;
+}
+
+/* floating emojis */
+.floats{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+pointer-events:none;
+z-index:-1;
+}
+.floats span{
+position:absolute;
+font-size:26px;
+animation:float 7s linear infinite;
+opacity:0.6;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+.section{
+display:none;
+padding-top:130px;
+}
+
+.photo{
+width:75%;
+max-width:500px;
+border-radius:20px;
+margin:auto;
+animation:zoom 5s linear;
+}
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.15);}
+}
+
+button{
+padding:14px 26px;
+font-size:22px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+}
+#yes{background:#ff4d88;color:white;}
+#no{background:#999;color:white;position:absolute;}
+
+.tap{
+font-size:22px;
+color:#ff4d88;
+cursor:pointer;
+margin-top:20px;
+}
+
+.finalText{
+font-family:'Pacifico';
+font-size:42px;
+color:#ff4d88;
+}
+
+.replay{
+font-size:18px;
+color:#666;
+cursor:pointer;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floats" id="floats"></div>
+
+<audio id="music">
+<source src="birthday.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- START -->
+<div id="start" class="section" style="display:block;">
+<div style="font-size:120px;">🎁</div>
+<div class="tap" onclick="openGift()">Tap to Open</div>
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="section">
+<h2>This little surprise is just for you 💕</h2>
+<h1>Do you want to see? 🎂</h1>
+<button id="yes" onclick="yesClick()">Yes 🎉</button>
+<button id="no" onmouseover="noHover()">No 😜</button>
+</div>
+
+<!-- WISH -->
+<div id="wish" class="section">
+<h1>🎂 Happy Birthday My Beautiful Sister Gowthu 🎂</h1>
+<p>No matter how old you grow 🎂</p>
+<p>You’ll always be our little princess 👑</p>
+<div class="tap" onclick="startShow()">Tap to see 🎁</div>
+</div>
+
+<!-- SLIDESHOW -->
+<div id="slideshow" class="section">
+<img id="slide" class="photo">
+</div>
+
+<!-- TEXT -->
+<div id="textpage" class="section">
+<h1>🍰 Cake may finish</h1>
+<h1>📸 Photos may fade</h1>
+<h1>💕 But our love for you never will</h1>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="section">
+<div class="finalText">
+🎉 Happy Birthday Sissy 🎂💖🎈
+</div>
+<div class="replay" onclick="replay()">Tap to Replay 🔁</div>
+</div>
+
+<script>
+
+/* floating emojis */
+let emojis=["🎈","🎂","🎉","🎁","💖"];
+for(let i=0;i<30;i++){
+let e=document.createElement("span");
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(5+Math.random()*4)+"s";
+document.getElementById("floats").appendChild(e);
+}
+
+function openGift(){
+start.style.display="none";
+question.style.display="block";
+}
+
+function noHover(){
+no.style.left=Math.random()*80+"vw";
+no.style.top=Math.random()*80+"vh";
+let size=parseInt(getComputedStyle(yes).fontSize);
+yes.style.fontSize=(size+4)+"px";
+}
+
+function yesClick(){
+question.style.display="none";
+wish.style.display="block";
+music.play();
+}
+
+let pics=["pic1.jpeg","pic2.jpeg","pic3.jpeg"];
+let index=0;
+
+function startShow(){
+wish.style.display="none";
+final.style.display="none";
+index=0;
+slideshow.style.display="block";
+showPic();
+}
+
+function showPic(){
+if(index < pics.length){
+slide.src=pics[index];
+index++;
+setTimeout(showPic,5000);
+}else{
+slideshow.style.display="none";
+textpage.style.display="block";
+
+setTimeout(()=>{
+textpage.style.display="none";
+slideshow.style.display="block";
+slide.src="pic4.jpeg";
+
+setTimeout(()=>{
+slideshow.style.display="none";
+final.style.display="block";
+},5000);
+
+},5000);
+}
+}
+
+function replay(){
+final.style.display="none";
+startShow();
+}
+</script>
+
+</body>
+</html>
